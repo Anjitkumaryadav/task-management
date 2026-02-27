@@ -28,9 +28,8 @@ const taskSchema = new mongoose.Schema(
     }
 );
 
-// Add text indexes for search functionality
 taskSchema.index({ title: 'text', description: 'text' });
-taskSchema.index({ user: 1, status: 1 }); // Compound index for filtering
+taskSchema.index({ user: 1, status: 1 });
 
 const Task = mongoose.model('Task', taskSchema);
 export default Task;

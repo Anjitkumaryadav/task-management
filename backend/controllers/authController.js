@@ -7,9 +7,6 @@ const generateToken = (id) => {
     });
 };
 
-// @desc    Register a new user
-// @route   POST /api/auth/register
-// @access  Public
 export const registerUser = async (req, res, next) => {
     try {
         const { name, email, password } = req.body;
@@ -43,9 +40,6 @@ export const registerUser = async (req, res, next) => {
     }
 };
 
-// @desc    Auth user & get token
-// @route   POST /api/auth/login
-// @access  Public
 export const loginUser = async (req, res, next) => {
     try {
         const { email, password } = req.body;

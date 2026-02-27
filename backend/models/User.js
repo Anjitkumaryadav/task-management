@@ -26,7 +26,6 @@ const userSchema = new mongoose.Schema(
     }
 );
 
-// Hash password before saving
 userSchema.pre('save', async function () {
     if (!this.isModified('password')) {
         return;
@@ -35,12 +34,9 @@ userSchema.pre('save', async function () {
     this.password = await bcrypt.hash(this.password, salt);
 });
 
-// Method to compare passwords
 userSchema.methods.matchPassword = async function (enteredPassword) {
     return await bcrypt.compare(enteredPassword, this.password);
 };
-
-// Remove password from returning object
 userSchema.methods.toJSON = function () {
     const obj = this.toObject();
     delete obj.password;

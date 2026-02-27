@@ -8,13 +8,11 @@ export const errorHandler = (err, req, res, next) => {
     let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
     let message = err.message;
 
-    // Check for Mongoose bad ObjectId
     if (err.name === 'CastError' && err.kind === 'ObjectId') {
         message = `Resource not found`;
         statusCode = 404;
     }
 
-    // Check for Mongoose Validation errors
     if (err.name === 'ValidationError') {
         message = Object.values(err.errors).map(val => val.message).join(', ');
         statusCode = 400;

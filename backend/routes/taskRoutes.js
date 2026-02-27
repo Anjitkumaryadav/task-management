@@ -10,7 +10,6 @@ import {
 
 const router = express.Router();
 
-// Apply auth middleware to all task routes
 router.use(protect);
 
 router.route('/').get(getTasks).post(createTask);

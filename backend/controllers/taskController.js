@@ -1,8 +1,5 @@
 import Task from '../models/Task.js';
 
-// @desc    Get all tasks for user with pagination & search
-// @route   GET /api/tasks
-// @access  Private
 export const getTasks = async (req, res, next) => {
     try {
         const page = parseInt(req.query.page) || 1;
@@ -11,12 +8,9 @@ export const getTasks = async (req, res, next) => {
 
         const query = { user: req.user._id };
 
-        // Filter by status
         if (req.query.status) {
             query.status = req.query.status;
         }
-
-        // Search by title or description
         if (req.query.search) {
             query.$or = [
                 { title: { $regex: req.query.search, $options: 'i' } },
@@ -45,9 +39,6 @@ export const getTasks = async (req, res, next) => {
     }
 };
 
-// @desc    Create new task
-// @route   POST /api/tasks
-// @access  Private
 export const createTask = async (req, res, next) => {
     try {
         const { title, description, status } = req.body;
@@ -65,17 +56,10 @@ export const createTask = async (req, res, next) => {
     }
 };
 
-// @desc    Update task
-// @route   PUT /api/tasks/:id
-// @access  Private
-// @desc    Update task status specifically
-// @route   PATCH /api/tasks/:id/status
-// @access  Private
 export const updateTaskStatus = async (req, res, next) => {
     try {
         const { status } = req.body;
 
-        // Validate status
         if (!['todo', 'in-progress', 'completed'].includes(status)) {
             return res.status(400).json({ message: 'Invalid status' });
         }
@@ -117,9 +101,6 @@ export const updateTask = async (req, res, next) => {
     }
 };
 
-// @desc    Delete task
-// @route   DELETE /api/tasks/:id
-// @access  Private
 export const deleteTask = async (req, res, next) => {
     try {
         const task = await Task.findOneAndDelete({
